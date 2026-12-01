@@ -1,5 +1,11 @@
 # Healthcare Dashboard
 
+## Live Demo & Page Links
+
+* **Main App (CSV Upload & Overview):** https://health-care-dashboard.streamlit.app/
+* **Page 1 — Patient History:** https://health-care-dashboard.streamlit.app/patient_details
+* **Page 2 — Summary Statistics:** https://health-care-dashboard.streamlit.app/data_summary
+
 I built this project using **Python, Streamlit, and Pandas**. It is a small multi-page dashboard where a user can upload patient records from a CSV file, select the columns to work with, explore vital-sign values, and view one patient's records over time.
 
 ## What the Dashboard Does
