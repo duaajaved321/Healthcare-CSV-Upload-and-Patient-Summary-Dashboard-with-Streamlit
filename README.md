@@ -45,66 +45,18 @@ flowchart TD
     F --> H[Chronological records, latest record, and time-series charts]
 ```
 
-## Sample Dataset
+## Workflow
 
-The repository includes `vitalsign.csv`. Profiling the committed file found:
-
-| Profile item | Result |
-|---|---:|
-| Records | 1,038 |
-| Columns | 11 |
-| Unique subject IDs | 54 |
-| Unique stay IDs | 206 |
-| Parseable timestamps | 1,038 / 1,038 |
-| Exact duplicate rows | 0 |
-| Duplicate `subject_id + stay_id + charttime` keys | 0 |
-| Records per subject | 1–142 (median: 11) |
-
-The file contains the identifier/time fields `subject_id`, `stay_id`, and `charttime`; numeric observations for temperature, heart rate, respiratory rate, oxygen saturation, systolic/diastolic blood pressure, and pain; and a categorical `rhythm` field.
-
-## Evaluation
-
-**Evaluation basis:** the bundled `vitalsign.csv` and the current repository source code were reviewed. The figures below are descriptive checks on this sample file—not model-performance metrics and not evidence of clinical validity.
-
-### Missing-value profile
-
-| Field | Missing records | Missing |
-|---|---:|---:|
-| Temperature | 459 / 1,038 | 44.2% |
-| Heart rate | 30 / 1,038 | 2.9% |
-| Respiratory rate | 48 / 1,038 | 4.6% |
-| Oxygen saturation | 67 / 1,038 | 6.5% |
-| Systolic blood pressure | 40 / 1,038 | 3.9% |
-| Diastolic blood pressure | 40 / 1,038 | 3.9% |
-| Pain | 302 / 1,038 | 29.1% |
-| Rhythm | 1,005 / 1,038 | 96.8% |
-
-Temperature, pain, and especially rhythm have substantial missingness. The summary charts are based on available numeric observations; missing values are not imputed.
-
-### Observed numeric ranges
-
-| Field | Minimum | Maximum |
-|---|---:|---:|
-| Temperature | 31.4 | 104.9 |
-| Heart rate | 47 | 179 |
-| Respiratory rate | 8 | 40 |
-| Oxygen saturation | 10 | 100 |
-| Systolic blood pressure | 11 | 200 |
-| Diastolic blood pressure | 32 | 184 |
-| Pain | 0 | 10 |
-
-These are the raw minimum and maximum values in the sample, **not validated clinical ranges**. Some values are unusual and should be checked against the original data and measurement units before interpretation. The application currently displays values but does not apply clinical plausibility rules, correct outliers, or infer units.
-
-### Source-code behavior review
-
-The following behaviors were confirmed by reviewing the implementation:
-
-- The upload page handles common CSV parsing errors and stops on an empty dataset.
-- A new uploaded file triggers a reset of saved column selections.
-- The summary page converts selected fields to numeric values before creating range filters and frequency charts.
-- The patient page parses timestamps, drops rows with invalid dates, sorts the remaining records, and displays the latest dated row.
-
-This was a **dataset profile and source-code review**, not a full automated or browser-based test run. No load test, response-time benchmark, security assessment, or independent clinical validation was performed.
+```mermaid
+flowchart TD
+    A[Upload CSV] --> B[Read and preview patient records]
+    B --> C[Select patient ID, date/time, and vital columns]
+    C --> D[Save data and selections in Streamlit session state]
+    D --> E[Summary Statistics]
+    D --> F[Patient History]
+    E --> G[Filter values and view frequency tables and bar charts]
+    F --> H[View latest record, patient history, and vital trends]
+```
 
 ## Important Limitations
 
