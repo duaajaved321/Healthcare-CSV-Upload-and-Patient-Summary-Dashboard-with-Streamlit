@@ -10,6 +10,26 @@ A multi-page **Streamlit dashboard for exploring patient observations stored in 
 - **Patient history:** https://health-care-dashboard.streamlit.app/patient_details
 - **Summary statistics:** https://health-care-dashboard.streamlit.app/data_summary
 
+## Screenshots
+
+### Dashboard Overview
+![Screenshot 1](ScreenShots/ss1.png)
+
+
+![Screenshot 2](ScreenShots/ss2.png)
+
+
+![Screenshot 3](ScreenShots/ss3.png)
+
+
+![Screenshot 4](ScreenShots/ss4.png)
+
+
+![Screenshot 5](ScreenShots/ss5.png)
+
+
+![Screenshot 6](ScreenShots/ss6.png)
+
 ## Features
 
 ### Main dashboard
@@ -43,19 +63,6 @@ flowchart TD
     D --> F[Patient history page]
     E --> G[Range filters, frequency tables, and bar charts]
     F --> H[Chronological records, latest record, and time-series charts]
-```
-
-## Workflow
-
-```mermaid
-flowchart TD
-    A[Upload CSV] --> B[Read and preview patient records]
-    B --> C[Select patient ID, date/time, and vital columns]
-    C --> D[Save data and selections in Streamlit session state]
-    D --> E[Summary Statistics]
-    D --> F[Patient History]
-    E --> G[Filter values and view frequency tables and bar charts]
-    F --> H[View latest record, patient history, and vital trends]
 ```
 
 ## Important Limitations
